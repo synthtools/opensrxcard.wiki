@@ -1,7 +1,7 @@
 # The opensrxcard programmer
 
 
-# Usage
+# Using the opensrxcard programmer
 
 
 # Firmware programming
