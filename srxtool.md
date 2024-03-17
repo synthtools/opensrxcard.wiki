@@ -28,7 +28,7 @@ Then, find the right serial port by running "srxtool -devices". This will list a
 
 In this example, the VID and PID of COM8 match VID=2341 and PID=003e.
 
-# Dumping an image
+# Dumping
 
 ## Introduction
 
@@ -60,4 +60,39 @@ Reset the Arduino Due first. You should do this before every command line call y
 The tool outputs the CRC32 checksum over the dumped file. As you can see, the CRC32 checksum of the file matches the calculated CRC32 checksum of the programmer. So the contents of the dumped bin file are likely to be exactly the same as on the card’s flash.
 
 To verify that the dumped image works, it might be a good idea to program it to an opensrx card.
+
+# Programming
+To program an opensrx card, it must be plugged onto the board as shown in the images. In addition, it is important to note that the opensrx card has additional pins. These are necessary to put the card into a mode where it can be programmed. When plugging the card on to the programmer, make sure that these pins are properly plugged into the programmer with good contact.
+
+Then, it is a good idea to erase the opensrx card first. You do that by resetting the Arduino Due first (as always before doing an operation on it) and then calling „srxtool -mode erase -serialport COM4“. This looks as follows:
+
+![image](https://github.com/synthtools/opensrxcard/assets/161233431/2e785393-498b-48f7-a4cb-8d9804b240ae)
+
+It now makes sense to verify that the card is indeed erased. For that, we do an exemplary hexdump of the contents of the first few bytes of data of each flash IC.
+
+Reset the Arduino due. Then execute „srxtool -mode hexdump -serialport COM4 -ic 1“ and „srxtool -mode hexdump -serialport COM4 -ic 2“. The output should look as follows for both ICs. The FFFF’s indicate the the flash is empty. We’ll see what this looks like for a programmed card after programming.
+
+![image](https://github.com/synthtools/opensrxcard/assets/161233431/4009985f-a56a-4d93-8f3e-942173e3780d)
+
+Now that the card is empty, we’ll continue with the programming. We’ll reprogram the dump.bin from the dumping instructions above and load it back onto the card.
+
+Reset the Arduino Due and type „srxtool -mode program -serialport COM4 -in dump.bin“. The output looks as follows:
+
+![image](https://github.com/synthtools/opensrxcard/assets/161233431/ff3ada97-bed6-4cc0-8c30-9fd6ca9799bc)
+
+The programming process is unoptimized at the moment and will take a pretty long time as a result (approximately 2 hours).
+
+Once the programming is done, the output looks like this:
+
+![image](https://github.com/synthtools/opensrxcard/assets/161233431/59bb9b5d-acb8-4796-bf37-0b59950c1f61)
+
+In rare circumstances, the programming might stall or halt. In this case, the process with erasing and programming unfortunately has to be repeated. Be sure to reset the Arduino Due before each step.
+
+To check whether the programming worked we can now do two things to be sure. The first is that we perform hexdumps of each IC to check if data was written in the first few bytes of data of the card. We do that by repeating the hexdump process above: „srxtool -mode hexdump -serialport COM4 -ic 1“ and „srxtool -mode hexdump -serialport COM4 -ic 2“.
+
+![image](https://github.com/synthtools/opensrxcard/assets/161233431/96fa2ee7-f071-4238-b9d3-5c1eb9ada73b)
+
+In this example, you see that there is some data on the second flash IC.
+
+The second thing you can do is calculate a CRC32 checksum on chip again to compare it to the checksum of the .bin file programmed. The instructions can be found in the description on CRC32 checksumming above.
 
