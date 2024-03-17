@@ -40,9 +40,9 @@ So let's begin. Before dumping, we should always run a crc32 checksum onboard on
 
 ![image](https://github.com/synthtools/opensrxcard/assets/161233431/430daee7-3ea7-496a-b742-86c6cbc48851)
 
+When it is finished, it looks like this:
 
 
 
-To calculate the CRC32 checksum on the firmware, cal
 
 
