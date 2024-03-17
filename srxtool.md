@@ -30,11 +30,15 @@ In this example, the VID and PID of COM8 match VID=2341 and PID=003e.
 
 # Dumping an image
 
+## Introduction
+
 The first thing to know when dumping an image is that the srxtool + srx-programmer have (at the moment) absolutely no flow control or error correction. As a result, if the data transfer is somehow interrupted, the resulting dump file might not be the same data as stored on the card. Such interruptions can be caused by all kinds of things like the writing data to the harddisk of a different software running in parallel or similar. The experience is that virtualized environments like VMware workstation don't work reliably at all!
 
 As a result, we need to know when our dump was successful. For that reason srxtool and srx-programmer firmware have the possibility to calculate a crc32 checksum over the data on the flash ICs without transferring the data over to the operating system. This is done entirely on the srx-programmer firmware and the Arduino Due, so the possibilities for interruptions is reasonably limited.
 
 The second thing to know when dumping an image is how many flash ICs you want to be dumped. Dumping and Programming both have an option "firsticonly". This option needs to be used when there is only one flash IC on the card. This is clearly visible when you look at the card and IC2 is empty. Most cards have two flash ICs though and you won't need this option.
+
+## CRC32 Checksumming
 
 So let's begin. Before dumping, we should always run a crc32 checksum onboard on the srx-programmer so that we know when the dump was successful. Always push the reset button on the Arduino Due before starting a process on it. It makes sure it isn't stuck in some undefined state. We calculate the CRC32 using "srxtool -mode crc32 -serialport COM8" (for two ICs). After that, the CRC32 calculation process starts. The process is slow and will take some time.
 
@@ -42,7 +46,11 @@ So let's begin. Before dumping, we should always run a crc32 checksum onboard on
 
 When it is finished, it looks like this:
 
+![image](https://github.com/synthtools/opensrxcard/assets/161233431/dd570202-2816-47b9-97dd-564ee462fea2)
 
+Take a note of the calculated CRC32 checksum.
+
+## Dumping the flash
 
 
 
