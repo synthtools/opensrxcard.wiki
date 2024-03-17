@@ -51,6 +51,13 @@ When it is finished, it looks like this:
 Take a note of the calculated CRC32 checksum.
 
 ## Dumping the flash
+Reset the Arduino Due first. You should do this before every command line call you perform. Then run „srxtool -mode dump -serialport COM4 -out filename.bin“ to start the dump process. In my systems it takes roughly 25 minutes per flash IC, i.e., the overall process for two flash ICs will take approximately 50 minutes, maybe a bit less.
 
+![image](https://github.com/synthtools/opensrxcard/assets/161233431/2444f54d-4d31-48af-8d83-8f7e5cfec41d)
 
+![image](https://github.com/synthtools/opensrxcard/assets/161233431/5b14c65d-0150-4c48-9ec7-5f80ecadf780)
+
+The tool outputs the CRC32 checksum over the dumped file. As you can see, the CRC32 checksum of the file matches the calculated CRC32 checksum of the programmer. So the contents of the dumped bin file are likely to be exactly the same as on the card’s flash.
+
+To verify that the dumped image works, it might be a good idea to program it to an opensrx card.
 
