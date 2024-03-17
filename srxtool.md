@@ -2,6 +2,10 @@ The srxtool is designed to communicate with the srx-programmer, dump data from t
 
 **WARNING:** it seems this doesn't work properly in virtualized environments like VMWare workstation. Please don't try to do this in a virtual machine.
 
+One prerequisite is that you use the correct native USB port of the Arduino Due. It is the one located next to the reset button.
+
+<img src="https://github.com/synthtools/opensrxcard/assets/161233431/39d2e131-20fa-4a84-b330-1d176ba3e9a4" width=800px>
+
 # Installation
 
 [Grab the binary](https://github.com/synthtools/opensrxcard/tags) from the release page for your operating system and place it into some working directory.
