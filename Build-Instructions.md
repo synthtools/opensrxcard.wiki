@@ -1,3 +1,15 @@
+# Disclaimer
+
+I’m a electronics hobbyist. Everything is self-taught. I have created
+this primarily for my own use and provide the material as is. Use at
+your own risk. If you burn your house or damage your devices, I cannot
+be held responsible no matter whether it is your fault when assembling
+or my fault due to the design. I can only provide very limited
+assistance through github. You have been warned. If in doubt, please go
+to someone or buy from someone who knows what he is doing, is insured
+for damages he causes and possibly provides warranty on the cards. Make
+sure you read and understand the license.
+
 # Build Instructions
 
 ## opensrxcard 3.3v
