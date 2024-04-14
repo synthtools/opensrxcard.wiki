@@ -1,5 +1,3 @@
-# Questions and Answers
-
 ## Disclaimer
 
 I’m a electronics hobbyist. Everything is self-taught. I have created
