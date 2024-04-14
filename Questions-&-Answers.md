@@ -74,3 +74,6 @@ so, you might want to help to reverse-engineer the SRX image format and
 build tooling for it. To my knowledge, not much about it is currently
 known. However, it is known how to scramble/descramble the image and how
 the DPCM encoding/decoding works.
+
+## Does this work on a Mac as well?
+Yes, maybe. I don't have a Mac any more, so I cannot test it. As a result, I don't provide cross-compiled binaries as I don't want to provide builds that I haven't seen working. The compilation process for the srxtool is very easy. Give it a try and report back.
