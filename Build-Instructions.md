@@ -163,7 +163,7 @@ fire!</td>
 
 ***
 
-## Ordering the preassembled board from JLCPCB
+# Ordering the preassembled board from JLCPCB
 
 A small disclaimer beforehand: once I have written this, I will not regularly order these cards. As a result, I won't know when parts are becoming unavailable unless I am told. There is a chance that if you proceed without double checking and checking for part completeness, that you might end up in a situation for a part might not be available any more or cannot be procured by JLCPCB. This might be unfortunate if you have already paid for a few parts and others cannot be delivered. Most parts except for the flash nor ICs can be replaced easily. Replacing the flash nor ICs is more challenging as it might require a different firmware. Just be aware of these things. Going ahead with the guide now.
 
