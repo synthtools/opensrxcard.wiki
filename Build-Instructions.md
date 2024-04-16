@@ -55,6 +55,10 @@ be delivered by JLCPCB.
 </tbody>
 </table>
 
+When soldering the JAE connector to the card, make absolutely sure that you are soldering it in the right orientation. The red markers in the next image show where the markers on the JAE connectors are.
+
+<img src="https://github.com/synthtools/opensrxcard/assets/161233431/7ca86a08-86a7-45a8-93bc-3e0b6be08c65" height="400"/>
+
 ### SMD Parts
 
 The SMD part numbers are embeeded in the kicad file to generate the
@@ -160,6 +164,10 @@ fire!</td>
 </tr>
 </tbody>
 </table>
+
+When soldering the JAE connector, make sure you solder it in the right orientation. In the next image, the markers denote where the JAE connector on the srx programmer has notches (or cut-outs) for the JAE connector on the opensrxcard. The JAE connector on the card has bulges that need to fit the notches.
+
+<img src="https://github.com/synthtools/opensrxcard/assets/161233431/05014565-66ec-41a0-b16e-d4c11d94961e" height="400" />
 
 ***
 
